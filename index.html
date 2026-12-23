@@ -749,6 +749,13 @@ header p{margin:6px 0 0;font-size:16px;opacity:.95}
 #day{padding-block:22px 8px}
 #day h2{font-size:clamp(26px,4.5vw,38px)}
 #day .sub{color:var(--mute);margin:6px 0 0}
+.trailbox{border:2px solid #6a1b9a;border-radius:14px;padding:14px 16px;margin:6px 0 10px;background:var(--bg)}
+.trailbox h3{font-size:20px;margin:0 0 6px;color:light-dark(#6a1b9a,#d6a5ff)}
+.trailbox p,.trailbox li{font-size:15px}
+.trailbox ol{margin:8px 0;padding-inline-start:20px}
+.trailbox li{margin-bottom:4px}
+.trmsg{font-weight:700;color:var(--blue);min-height:1em}
+.tmk{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#6a1b9a;color:#fff;font:700 15px Rubik,Heebo,Arial,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .wx{display:inline-block;margin-top:10px;background:var(--snow);border-radius:10px;padding:6px 12px;font-size:14px}
 .tl{list-style:none;margin:20px 0 0;padding:0;border-inline-start:3px solid var(--red)}
 .tl>li{position:relative;padding:0 18px 22px}
@@ -859,7 +866,7 @@ const P = {
   aqua:{n:"Aquagranda",a:"Aquagranda, Livigno",area:"livigno",cat:"do",d:"בריכות וספא. גיבוי ליום של מזג אוויר רע."},
   sled:{n:"Trepalle snowmobile tour",a:"Trepalle, Livigno",area:"livigno",cat:"do",d:"אופנוע שלג מטרפאלה, דרך מעבר אירה, לנקודת תצפית על כל העמק. 45 דקות, 80 אירו לאופנוע (עד שניים). מספיק רישיון רכב רגיל. פתוח כל יום 8:30–12:30 ו־13:30–19:00. מהמלון 15–20 דקות נסיעה.",st:"pending"},
   // road Livigno-Bormio
-  valviola:{n:"Val Viola (from Arnoga)",a:"Arnoga, 23038 Valdidentro",area:"road",cat:"do",d:"מסלול שלג קל בעמק, יוצא מארנוגה. לולאה של כ־11 ק״מ לבקתות קאריץ׳, שעתיים עד שלוש, ואפשר להסתובב מתי שרוצים. הדרך בדרך כלל דחוסה להולכי רגל. מתאים לנעלי שלג רגילות, ודוקרנים יעזרו."},
+  valviola:{n:"Val Viola (from Arnoga)",a:"Arnoga, 23038 Valdidentro",area:"road",cat:"do",d:"מסלול שלג קל בעמק, יוצא מארנוגה. כ־5 ק״מ עד קאריץ׳ וחוזרים באותה דרך, בסך הכול שעתיים עד שלוש. אפשר להסתובב מתי שרוצים. הדרך בדרך כלל דחוסה להולכי רגל. מתאים לנעלי שלג רגילות, ודוקרנים יעזרו."},
   caricc:{n:"Agriturismo Baita Caricc",a:"Baita Caricc, Val Viola, Valdidentro",area:"road",cat:"food",d:"חווה עם מסעדה באמצע עמק ואל ויולה. לבדוק לפני שפתוח ב־24.",st:"check"},
   aviola:{n:"Albergo Viola (Arnoga)",a:"SS301 14, Arnoga, Valdidentro",area:"road",cat:"food",d:"מלון קטן בתחילת המסלול, עם בר חטיפים. מקום לקפה ושתייה חמה בסוף ההליכה."},
   liarnoga:{n:"Hotel Li Arnoga",a:"SS301 8, Arnoga, Valdidentro",area:"road",cat:"food",d:"מלון בתחילת המסלול, עם מסעדה ובר. אפשרות לקפה או לצהריים אחרי ההליכה."},
@@ -927,7 +934,7 @@ const DAYS=[
   ["17:00","אפריטיף או אפרה־סקי","",["mikys","stalet","vidal"]],
   ["ערב","ארוחת ערב, בוחרים במקום","",["sangiovanni","grolla","pioda","calcheira"]],
   ["גיבוי","אם מזג האוויר רע","",["aqua"]]]},
- {k:"2026-12-24",tab:"חמישי",date:"24.12",t:"הליכה בשלג בוואל ויולה",sub:"ערב חג המולד. יום שלג קרוב ורגוע, וארוחה במלון בשבע.",wx:"באזור: מעונן, בערך מינוס 5 עד מינוס 9, סיכוי קטן לשלג.",items:[
+ {k:"2026-12-24",trail:1,tab:"חמישי",date:"24.12",t:"הליכה בשלג בוואל ויולה",sub:"ערב חג המולד. יום שלג קרוב ורגוע, וארוחה במלון בשבע.",wx:"באזור: מעונן, בערך מינוס 5 עד מינוס 9, סיכוי קטן לשלג.",items:[
   ["בוקר","ארוחת בוקר בנחת","",["tresenda"]],
   ["10:00","נסיעה לארנוגה","בערך חצי שעה, על הכביש לכיוון בורמיו. חונים בכפר.",[]],
   ["10:30","הליכה בעמק","שעתיים עד שלוש, בקצב שלכם. לקחת שתייה חמה ודוקרנים אם יש. אם יש מקום במזחלות רק ביום הזה, עושים אותן לפני ההליכה.",["valviola","caricc","husky"]],
@@ -994,8 +1001,19 @@ const card=(id,ov)=>{const p=P[id];if(!p)return"";const s=ov&&ov[id]!==undefined
  const extra=p.url?`<a class="lk" href="${esc(p.url)}" target="_blank" rel="noopener">קישור להזמנה או הודעה</a>`:"";
  return `<article class="card"><h4><span class="${isHe(p.n)?"he":"ltr"}">${esc(p.n)}</span></h4><p>${esc(p.d)}</p><div class="meta"><span class="tag">${cat}</span>${st}${dist}</div>${tel}${mail}${extra}<div class="btns"><button class="onmap" data-id="${id}">על המפה</button><a class="go" href="${navUrl(p)}" target="_blank" rel="noopener">ניווט</a></div></article>`};
 
+const TRAIL={path:[[46.45798,10.240051],[46.457756,10.239456],[46.457479,10.238881],[46.456923,10.237439],[46.456746,10.236773],[46.456604,10.236238],[46.456333,10.235229],[46.455989,10.234469],[46.455596,10.23301],[46.455276,10.232173],[46.454769,10.231558],[46.454522,10.231184],[46.454394,10.230791],[46.454088,10.23045],[46.45398,10.230183],[46.453681,10.230183],[46.453282,10.229947],[46.453204,10.229725],[46.45309,10.229572],[46.452838,10.229379],[46.45249,10.229117],[46.45226,10.228653],[46.452168,10.228088],[46.452197,10.227874],[46.452224,10.227537],[46.452233,10.227441],[46.452112,10.226962],[46.452067,10.226541],[46.452012,10.226306],[46.451888,10.226126],[46.451812,10.225977],[46.451682,10.225623],[46.451636,10.225252],[46.451541,10.225065],[46.451387,10.224847],[46.45121,10.224323],[46.451038,10.223784],[46.450883,10.223183],[46.45087,10.222742],[46.450885,10.222472],[46.450835,10.222175],[46.450693,10.22184],[46.450597,10.221545],[46.450439,10.221263],[46.450264,10.22107],[46.450087,10.220785],[46.450013,10.220439],[46.449965,10.22019],[46.449972,10.220008],[46.449955,10.219906],[46.44989,10.219686],[46.449841,10.219493],[46.449839,10.219328],[46.449811,10.219168],[46.449637,10.218793],[46.449445,10.218385],[46.449369,10.218081],[46.449246,10.217714],[46.448891,10.217307],[46.44851,10.216893],[46.448035,10.216639],[46.447868,10.216386],[46.447826,10.216165],[46.447861,10.215983],[46.446063,10.21611],[46.445998,10.215861],[46.445617,10.214991],[46.445469,10.214617],[46.44525,10.21418],[46.444859,10.213812],[46.444764,10.213689],[46.444582,10.213455],[46.444402,10.21278],[46.444148,10.211669],[46.443891,10.210909],[46.443536,10.210147],[46.443253,10.209241],[46.443193,10.20872],[46.442802,10.208428],[46.44268,10.207934],[46.442365,10.206878],[46.44212,10.206159],[46.44199,10.20532],[46.441875,10.20501],[46.441715,10.204506],[46.441515,10.203927],[46.441341,10.203329],[46.441044,10.202669],[46.44096,10.202613],[46.440896,10.202583],[46.440854,10.20256],[46.440841,10.20252],[46.440808,10.202105],[46.440771,10.202057],[46.440652,10.201978],[46.440567,10.201965],[46.440429,10.20198],[46.440294,10.202008],[46.440055,10.202032],[46.439874,10.201998],[46.439725,10.202058],[46.439607,10.202089],[46.439262,10.202115],[46.439061,10.20207],[46.438929,10.201986],[46.438539,10.201767],[46.438321,10.201413],[46.437554,10.201063],[46.436931,10.20064],[46.436777,10.200489],[46.436552,10.200489],[46.43638,10.200338],[46.436012,10.200263],[46.43582,10.200082],[46.435598,10.199684],[46.435154,10.199311],[46.435048,10.199178],[46.434935,10.199],[46.434604,10.198593],[46.434477,10.198433],[46.434407,10.198382],[46.434337,10.198279],[46.434188,10.198019],[46.433976,10.197855],[46.433852,10.197734],[46.433774,10.197708],[46.433713,10.197729],[46.433422,10.197791],[46.433285,10.197777],[46.43297,10.197705],[46.432876,10.1977],[46.432651,10.197718],[46.432521,10.19767],[46.43231,10.197596],[46.432158,10.197513],[46.431968,10.197447],[46.43192,10.197408],[46.43182,10.197315],[46.431603,10.197273],[46.43153,10.197248],[46.431381,10.197173],[46.43122,10.197104],[46.431124,10.197041],[46.430983,10.196882],[46.430845,10.196722],[46.430773,10.196696],[46.430529,10.196619],[46.430385,10.196536],[46.430271,10.19642]],leave:63,bridge:88};
+TRAIL.cum=[0];for(let i=1;i<TRAIL.path.length;i++)TRAIL.cum.push(TRAIL.cum[i-1]+km(TRAIL.path[i-1],TRAIL.path[i]));
+TRAIL.total=TRAIL.cum[TRAIL.cum.length-1];
+const TR_MARKS=[[0,"1","חניה ותחילת ההליכה","ליד המלון לי ארנוגה. הולכים מערבה, לעומק העמק, בדרך הראשית המהודקת."],[TRAIL.leave,"2","עוזבים את הדרך הראשית","כאן יורדים מהדרך הראשית וממשיכים לפי השלטים לשביל 293, לכיוון קאריץ׳. את הקטע הקצר הזה ציירתי בקירוב."],[TRAIL.bridge,"3","הגשר על נהר ויולה","חוצים את הגשר וממשיכים בתחתית העמק, דרך כרי הדשא."],[TRAIL.path.length-1,"4","באיטה קאריץ׳","סוף הדרך הלוך, בערך 5 ק״מ. חוזרים באותה דרך."]];
+const fmtKm=x=>{const m=Math.round(x*1000/50)*50;return m<1000?m+" מטר":(Math.round(x*10)/10)+" ק״מ"};
+const trailInfo=()=>{const el=$("#trailMsg");if(!me)return null;let bi=0,bd=1e9;
+ TRAIL.path.forEach((p,i)=>{const d=km(me,p);if(d<bd){bd=d;bi=i}});
+ let t;if(bd>1.5)t="אתם עוד לא באזור המסלול. כשתגיעו לארנוגה, הנקודה הכחולה תופיע על הקו.";
+ else if(bd>0.15)t="אתם במרחק "+fmtKm(bd)+" מהקו. כדאי לחזור אליו.";
+ else{const done=TRAIL.cum[bi],left=TRAIL.total-done;t=done<0.1?"אתם בתחילת המסלול. עד קאריץ׳ בערך "+fmtKm(TRAIL.total)+".":left<0.1?"הגעתם לקאריץ׳! החזרה לחניה היא באותה דרך, בערך "+fmtKm(TRAIL.total)+".":"אתם על המסלול. מהחניה עברתם בערך "+fmtKm(done)+", ועד קאריץ׳ נשארו בערך "+fmtKm(left)+"."}
+ if(el)el.textContent=t;return bd<=1.5?t:null};
 // ---------- map ----------
-let map=null,markers={},meLayer=null,townLayer=null;
+let map=null,markers={},meLayer=null,townLayer=null,trailLayer=null;
 const towns=[["ליוויניו",46.538,10.136],["בורמיו",46.467,10.37],["טירנו",46.216,10.169],["סנט מוריץ",46.498,9.839],["ורנה",46.011,9.283],["מלפנסה",45.63,8.72]];
 const popup=id=>{const p=P[id];return `<div class="pp"><b class="${isHe(p.n)?"":"ltr"}">${esc(p.n)}</b><div>${esc(p.d)}</div>${p.approx?'<div style="color:#777;font-size:13px">מיקום משוער</div>':""}<a href="${navUrl(p)}" target="_blank" rel="noopener">ניווט</a><a href="${mapUrl(p)}" target="_blank" rel="noopener">בגוגל מפות</a></div>`};
 if(window.L){
@@ -1015,6 +1033,8 @@ if(window.L){
  tiles.on("tileload",()=>{oks++});
  for(const id in P){const p=P[id];if(!p.ll)continue;
   markers[id]=L.circleMarker(p.ll,{radius:7,color:"#fff",weight:2,fillColor:COL[p.cat],fillOpacity:.9}).bindPopup(popup(id),{maxWidth:260}).addTo(map)}
+ trailLayer=L.layerGroup([L.polyline(TRAIL.path,{color:"#fff",weight:10,opacity:.9}),L.polyline(TRAIL.path,{color:"#6a1b9a",weight:5,opacity:1})]).addTo(map);
+ TR_MARKS.forEach(([i,n,h,t])=>L.marker(TRAIL.path[i],{icon:L.divIcon({className:"",html:'<span class="tmk">'+n+'</span>',iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:500}).bindPopup('<div class="pp"><b>'+h+'</b><div>'+t+'</div></div>',{maxWidth:240}).addTo(trailLayer));
 }else{$("#map").innerHTML='<p style="padding:20px;direction:rtl">המפה לא נטענה. אפשר להשתמש בכפתורי הניווט ליד כל מקום.</p>'}
 
 const dayIds=d=>[...new Set(d.items.flatMap(it=>it[3]))].filter(id=>P[id]&&P[id].ll);
@@ -1036,7 +1056,7 @@ $("#locBtn").addEventListener("click",()=>{const msg=$("#locMsg");
   if(map){if(!meLayer)meLayer=L.layerGroup().addTo(map);meLayer.clearLayers();
    L.circle(me,{radius:pos.coords.accuracy,color:"#1e56b3",weight:1,fillOpacity:.12}).addTo(meLayer);
    L.circleMarker(me,{radius:9,color:"#fff",weight:3,fillColor:"#1e56b3",fillOpacity:1}).bindTooltip("את כאן").addTo(meLayer)}
-  msg.textContent="הנקודה הכחולה היא אתם. הרשימה למטה מסודרת לפי המרחק.";
+  const ti=trailInfo();msg.textContent=ti?ti:"הנקודה הכחולה היא אתם. הרשימה למטה מסודרת לפי המרחק.";
   if(!msg.dataset.done){msg.dataset.done=1;if(map)map.setView(me,14);area="all";drawNear();last=me}
   else if(!last||km(last,me)>0.05){drawNear();last=me}
  },err=>{if(me&&err.code!==1)return;
@@ -1051,11 +1071,11 @@ try{const t=new Date(),k=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"
 const tabs=$("#dayTabs");
 const drawTabs=()=>{tabs.innerHTML=DAYS.map((d,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><b>${d.date}</b><small>${d.tab}</small></button>`).join("")};
 const drawDay=()=>{const d=DAYS[cur];
- $("#day").innerHTML=`<h2>${esc(d.t)}</h2><p class="sub">${esc(d.sub)}</p>${d.wx?`<span class="wx">תחזית: ${esc(d.wx)}</span>`:""}<ol class="tl">${d.items.map(([tm,h,n,ids,ov])=>`<li><div class="tm">${esc(tm)}</div><h3>${esc(h)}</h3>${n?`<p>${esc(n)}</p>`:""}${ids.length?`<div class="opts">${ids.map(i=>card(i,ov)).join("")}</div>`:""}</li>`).join("")}</ol>`};
+ $("#day").innerHTML=`<h2>${esc(d.t)}</h2><p class="sub">${esc(d.sub)}</p>${d.wx?`<span class="wx">תחזית: ${esc(d.wx)}</span>`:""}${d.trail?`<div class="trailbox"><h3>המסלול על המפה</h3><p>הקו הסגול במפה הוא הדרך מהחניה בארנוגה עד באיטה קאריץ׳, בערך 5 ק״מ לכל כיוון. לוחצים על ״איפה אני?״, והנקודה הכחולה תראה איפה אתם על הקו.</p><ol>${TR_MARKS.map(m=>`<li><b>${m[2]}.</b> ${m[3]}</li>`).join("")}</ol><p>בעמק הקליטה יכולה להיות חלשה. כדאי לפתוח את האתר עוד במלון, כשיש אינטרנט, להגדיל את המפה לאורך כל הקו כדי שהיא אולי תישמר בטלפון, ולהשאיר את הלשונית פתוחה בלי לרענן. גם בלי קליטה, הקו והנקודה הכחולה ממשיכים לעבוד.</p><button class="go" id="trailBtn">הצג את המסלול על המפה</button><p id="trailMsg" class="trmsg"></p></div>`:""}<ol class="tl">${d.items.map(([tm,h,n,ids,ov])=>`<li><div class="tm">${esc(tm)}</div><h3>${esc(h)}</h3>${n?`<p>${esc(n)}</p>`:""}${ids.length?`<div class="opts">${ids.map(i=>card(i,ov)).join("")}</div>`:""}</li>`).join("")}</ol>`;trailInfo()};
 const setDay=i=>{cur=i;drawTabs();drawDay();showDay()};
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setDay(+b.dataset.i)});
 tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;setDay((cur+(e.key==="ArrowLeft"?1:-1)+DAYS.length)%DAYS.length);tabs.querySelector('[aria-selected=true]').focus()});
-document.addEventListener("click",e=>{const b=e.target.closest(".onmap");if(b)focus(b.dataset.id)});
+document.addEventListener("click",e=>{const b=e.target.closest(".onmap");if(b)focus(b.dataset.id);if(e.target.closest("#trailBtn")&&map){$("#mapBox").scrollIntoView({behavior:"smooth",block:"start"});const pts=[...TRAIL.path];if(me&&km(me,TRAIL.path[0])<10)pts.push(me);map.fitBounds(pts,{padding:[24,24],maxZoom:16})}});
 
 // ---------- near ----------
 let area="all",cat="all";
